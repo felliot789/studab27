@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { activeApplication, dateLabel, eventClock, eventDay, inMyCalendar, todayWib, upcomingEvents } from "../src/lib/calendar.ts";
+import { activeApplication, dateLabel, eventClock, eventDay, inMyCalendar, nearestConfirmedDeadline, todayWib, upcomingEvents } from "../src/lib/calendar.ts";
 
 const events = JSON.parse(readFileSync(new URL("../data/public/calendar_events.json", import.meta.url)));
 const overlays = JSON.parse(readFileSync(new URL("../data/public/overlay.example.json", import.meta.url)));
@@ -62,4 +62,24 @@ test("an elapsed exact cutoff is not offered as an upcoming deadline", () => {
   const exact = { ...supported, date: "2026-11-03", endDate: undefined, deadlineAtWib: "2026-11-03T09:00:00+07:00" };
   assert.equal(upcomingEvents([exact], [], true, new Date("2026-11-03T01:59:00Z")).length, 1);
   assert.equal(upcomingEvents([exact], [], true, new Date("2026-11-03T02:01:00Z")).length, 0);
+});
+
+test("Today picks a published deadline from tracked scholarships only", () => {
+  const now = new Date("2026-11-03T06:00:00Z");
+  const base = { ...supported, routeId: overlays[0].routeId, endDate: undefined,
+    date: "2026-11-04", deadlineAtWib: null, eventType: "ADMISSION_DEADLINE" };
+  const nearest = { ...base, id: "next-published" };
+  const tracked = [{ ...overlays[0], tracked: true }, { ...overlays[1], tracked: false, saved: true }];
+  const candidates = [
+    { ...base, id: "earlier-opening", eventType: "APPLICATION_OPEN", date: "2026-11-03" },
+    { ...base, id: "expired-cutoff", date: "2026-11-03", deadlineAtWib: "2026-11-03T12:00:00+07:00" },
+    { ...base, id: "candidate-date", date: "2026-11-03", sourceReview: { status: "CONFLICTING_OFFICIAL_SOURCES" } },
+    { ...base, id: "saved-only", routeId: overlays[1].routeId, date: "2026-11-03" },
+    { ...base, id: "later", date: "2026-11-05" },
+    nearest,
+  ];
+  assert.equal(nearestConfirmedDeadline(candidates, tracked, now), nearest);
+  assert.equal(eventClock(nearest), "Cutoff time not published");
+  assert.equal(nearestConfirmedDeadline(candidates, [], now), undefined);
+  assert.equal(nearestConfirmedDeadline(candidates, tracked, new Date("2026-11-06T00:00:00Z")), undefined);
 });

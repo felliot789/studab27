@@ -43,3 +43,10 @@ export function upcomingEvents(events: CalendarEvent[], overlays: Overlay[], all
     && (!e.deadlineAtWib || e.endDate || Date.parse(e.deadlineAtWib) >= now.getTime()))
     .sort((a, b) => eventDay(a)!.localeCompare(eventDay(b)!) || (a.deadlineAtWib || "").localeCompare(b.deadlineAtWib || "") || a.id.localeCompare(b.id));
 }
+
+export function nearestConfirmedDeadline(events: CalendarEvent[], overlays: Overlay[], now = new Date()) {
+  const tracked = overlays.filter(overlay => overlay.tracked);
+  const deadlines = events.filter(event => /_(DEADLINE|CUTOFF)$/.test(event.eventType));
+  return upcomingEvents(deadlines, tracked, false, now)
+    .sort((a, b) => eventEndDay(a)!.localeCompare(eventEndDay(b)!))[0];
+}

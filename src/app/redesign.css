@@ -587,11 +587,63 @@
 .document-scholarship-body { padding-bottom: 28px; }
 .document-scholarship-body > .text-button { margin-bottom: 16px; }
 .view-bricks .readiness-total { margin: 24px 0 12px; }
+
+.today-heading { margin-bottom: 22px; }
+.today-heading h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -.025em; }
+.today-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .65fr);
+  grid-template-areas: "step deadline" "progress deadline";
+  align-items: start;
+  gap: 24px 32px;
+}
+.today-step { grid-area: step; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.today-deadline { grid-area: deadline; border-block: 1px solid var(--line); padding-block: 15px; }
+.today-progress { grid-area: progress; }
+.today-section-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; }
+.today-layout h2 { font-size: 1rem; font-weight: 650; }
+.today-layout h3 { font-size: 1.25rem; line-height: 1.3; margin-block: 5px 8px; overflow-wrap: anywhere; }
+.today-layout p { color: var(--muted); max-width: 65ch; }
+.today-layout .today-route { margin-top: 9px; font-size: .875rem; }
+.today-step-links { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 5px; }
+.today-step-links .text-button { min-height: 34px; }
+.today-layout .today-evidence { color: var(--faint); font-size: .8rem; }
+.today-layout .today-date { margin-top: 7px; color: var(--ink); font-size: 1.2rem; font-weight: 600; }
+.today-deadline h3 { font-size: 1rem; }
+.today-deadline .source-link { margin-top: 4px; padding-block: 8px; }
+.today-focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 17px;
+  padding-top: 12px;
+}
+.today-focus p { font-size: .8rem; }
+.today-focus strong { font-size: 1.45rem; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.3; }
+.today-timer-status:empty { display: none; }
+.today-timer-actions { display: flex; align-items: center; gap: 5px; }
+.today-timer-actions .button, .today-progress .button { min-height: 44px; }
+.today-progress form { display: grid; justify-items: start; gap: 12px; margin-top: 8px; }
+.today-progress label { display: grid; gap: 5px; width: 100%; }
+.today-progress select { width: min(100%, 230px); min-height: 44px; }
+.today-progress :is(select, textarea) { font-size: 16px; }
+.today-progress textarea { min-height: 66px; }
+.today-help { margin-top: 22px; color: var(--muted); font-size: .875rem; }
+.today-help summary { padding-block: 10px; width: fit-content; }
+.today-help p { max-width: 65ch; }
+
 @media (max-width: 900px) {
-  .mobile-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tracker-row { grid-template-columns: minmax(0, 1fr) 205px; gap: 24px; }
 }
 @media (max-width: 650px) {
+  .today-heading { margin-bottom: 14px; }
+  .today-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "step" "deadline" "progress"; gap: 18px; }
+  .today-step { padding: 15px; }
+  .today-deadline { padding-block: 10px; }
   .view-tracker .page-heading h1 { font-size: 30px; max-width: 19ch; }
   .tracker-row { display: block; }
   .tracker-row.main-target { padding: 20px; }

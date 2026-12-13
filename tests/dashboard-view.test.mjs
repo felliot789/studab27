@@ -91,6 +91,29 @@ test("tracker and documents retain tracked choices, checklist progress and dates
   assert.deepEqual(projectDashboard({ ...data, overlays: data.overlays.map(overlay => ({ ...overlay, tracked: false })) }, "tracker").routes, []);
 });
 
+test("Today keeps the main checklist and one tracked deadline without unrelated notes", () => {
+  const step = selected.applicationGuide.sections.flatMap(section => section.items)[1];
+  const requirements = { ...data.state.requirements, [selected.id]: { [step.id]: { status: "DOING", note: "Fictional next action" } } };
+  const deadline = { ...calendarEvents.find(event => event.calendarDateSupported), routeId: other.id,
+    eventType: "ADMISSION_DEADLINE", date: "2099-12-30", deadlineAtWib: null, endDate: undefined };
+  const snapshot = { ...data, state: { ...data.state, requirements }, calendarEvents: [deadline] };
+  const before = projectDashboard(snapshot, "today");
+  assert.deepEqual(before.overlays, []);
+  assert.deepEqual(before.calendarEvents, [deadline]);
+  const page = projectDashboard({
+    ...snapshot,
+    overlays: overlays.map(overlay => overlay.routeId === selected.id
+      ? { ...overlay, mainTarget: true, pursuitLevel: "FOCUS" }
+      : overlay),
+  }, "today");
+  assert.deepEqual(page.routes, allRoutes.filter(route => [selected.id, other.id].includes(route.id)));
+  assert.equal(page.overlays[0].routeId, selected.id);
+  assert.deepEqual(page.state.requirements, { [selected.id]: requirements[selected.id] });
+  assert.equal(checklistProgress(selected, page.state).next, step);
+  assert.deepEqual(page.calendarEvents, [deadline]);
+  assert.deepEqual(page.briefing.cards, []);
+});
+
 test("catalogue, calendar and secondary tools retain their interactive data scopes", () => {
   for (const view of ["catalogue", "applications", "calendar", "briefing", "watchtower"]) {
     const page = projectDashboard(data, view);

@@ -18,7 +18,9 @@ Track progress on a deliberately small, user-chosen set of scholarships. Each ha
 
 ## Information architecture
 
-Tracker, Documents, and Calendar form the primary navigation on phone and desktop. Both home and /scholarships open the tracker. Add scholarship opens the full catalogue. Schola stays one tap away; source monitoring, the earlier task briefing, scenarios, and settings are secondary tools.
+Today, Tracker, Documents, and Calendar form the primary navigation on phone and desktop. Both home and /scholarships open the tracker. Add scholarship opens the full catalogue. Schola stays one tap away. Source monitoring, the earlier task briefing, scenarios, and settings are secondary tools.
+
+Today shows one step from the explicit main target’s checklist, preferring an in-progress step, and the nearest published target-cycle deadline for tracked scholarships. The 15-minute timer keeps its place in the current browser tab. Saving progress updates the same checklist as Tracker and Documents. Schola researches questions on request. The app selects the step and date from saved records, and the owner controls progress.
 
 Every scholarship has one permanent page opening on its own checklist, with overview, dates, personal plan, and sources available as tabs. Pursuit priority is Focus, Secondary, Backup, or unset (Decide later), separate from application progress and outlook. The explicitly chosen main target appears first and is always Focus. Removing an item from the tracker keeps its notes and progress. Calendar includes tracked scholarships regardless of priority, plus earlier saved and active routes, with a clear All routes switch. Keep unconfirmed and conflicting dates off calendar days.
 

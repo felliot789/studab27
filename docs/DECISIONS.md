@@ -10,6 +10,8 @@ Read [PRODUCT.md](../PRODUCT.md) for the current product direction and [REPO_MAP
 
 **Adopted: 2026-11-04.** Tracker, Documents, and Calendar are primary. The full catalogue, source monitoring, scenarios, and older briefing remain accessible as secondary tools. Tracking has no numerical cap; a small working set is a user choice.
 
+**Updated: 2026-12-13.** Today joins primary navigation. It derives one step from the owner-selected main target’s checklist and the nearest supported deadline across tracked scholarships. Saving status or a note uses the existing requirement mutation. Schola remains available for research on request. The earlier task briefing remains accessible through Settings.
+
 The earlier broad dashboard made it hard to understand where to start. Each scholarship now has a permanent page opening on its checklist. New work should help the user make progress on chosen applications, without turning home back into a control room. See [tracker.tsx](../src/components/tracker.tsx) and [workspace.tsx](../src/components/workspace.tsx).
 
 ## 2. Priority, progress, outlook, and eligibility are independent

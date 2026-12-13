@@ -48,7 +48,7 @@ Workspace and [Login](../src/app/login/page.tsx) statically import the supplied 
 | [`/documents`](../src/app/documents/page.tsx), [`/bricks`](../src/app/bricks/page.tsx) | Tracked routes' document requirements; `?tab=reusable` opens reusable packs. |
 | [`/calendar`](../src/app/calendar/page.tsx) | Calendar; optional `?route=` focuses one route. |
 | [`/applications`](../src/app/applications/page.tsx) | Application-status view, retained as a secondary entry. |
-| [`/today`](../src/app/today/page.tsx) | Earlier bounded task briefing. |
+| [`/today`](../src/app/today/page.tsx) | Main-target checklist step, tracked deadline, timer, and progress form. `?view=tasks` opens the earlier bounded task briefing. |
 | [`/updates`](../src/app/updates/page.tsx), [`/watchtower`](../src/app/watchtower/page.tsx) | Source observations and advisory SAT/budget scenarios. |
 | [`/schola`](../src/app/schola/page.tsx) | Persistent research conversation. |
 | [`/settings`](../src/app/settings/page.tsx) | Profile summary, backups, and secondary tools. |
@@ -57,6 +57,7 @@ Workspace and [Login](../src/app/login/page.tsx) statically import the supplied 
 | Component / shared library | Responsibility |
 | --- | --- |
 | [tracker.tsx](../src/components/tracker.tsx), [lib/tracker.ts](../src/lib/tracker.ts) | Explicit tracking, main target, pursuit order, checklist counts, and next step. |
+| [today.tsx](../src/components/today.tsx) | Uses the Today dashboard projection and existing checklist order and requirement mutation. The shared focus timer uses tab-local storage. |
 | [application-checklist.tsx](../src/components/application-checklist.tsx) | Source-scoped requirement status and private notes; shared by route pages and Documents. |
 | [scholarship-detail.tsx](../src/components/scholarship-detail.tsx), [route-plan.tsx](../src/components/route-plan.tsx) | Route tabs, private planning fields, checked-rule form, and estimates. |
 | [bricks.tsx](../src/components/bricks.tsx) | By-scholarship document subset and independent reusable readiness. |

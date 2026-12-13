@@ -40,6 +40,7 @@ Always use the npm launch scripts or the installed service: they supply the runt
 
 | Place | What lives here |
 | --- | --- |
+| Today `/today` | One main-target checklist step, the nearest confirmed deadline among tracked scholarships, a 15-minute timer, and checklist status and notes |
 | Tracker `/` or `/scholarships` | Explicitly tracked scholarships, pursuit priorities, application progress, and the next checklist step |
 | Explore `/scholarships?browse=1` | All public routes, outlook filters, and an action to add any route to the tracker |
 | Scholarship `/scholarships/[id]` | One permanent page with Checklist, Description, Dates, Plan, Sources, and a scholarship-specific Schola popup; `?tab=overview` opens Description |
@@ -48,7 +49,7 @@ Always use the npm launch scripts or the installed service: they supply the runt
 | Schola `/schola` | Your durable conversation and read-only research tools |
 | Source updates `/updates` | Monitoring, research captures, and budget/SAT scenarios |
 | Settings `/settings` | Profile summary, private exports, and explicit backup restoration |
-| Earlier tasks `/today` | The existing three-task briefing and focus timer, available through Settings |
+| Task briefing `/today?view=tasks` | The existing three-task briefing and focus timer, available through Settings |
 
 Pursuit priority (**Focus**, **Secondary**, **Backup**, or **Decide later**) is separate from application progress. The main target is an explicitly chosen Focus scholarship. Removing tracking preserves its checklist and notes. Existing `/applications`, `/catalogue`, `/bricks`, and `/watchtower` links remain available; older bookmarks and active applications still contribute calendar dates.
 

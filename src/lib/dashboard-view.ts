@@ -1,6 +1,7 @@
 import type { Dashboard } from "./schema";
+import { nearestConfirmedDeadline } from "./calendar.ts";
 
-export const WORKSPACE_VIEWS = ["tracker", "briefing", "catalogue", "applications", "calendar", "bricks", "watchtower", "schola", "settings", "detail"] as const;
+export const WORKSPACE_VIEWS = ["today", "tracker", "briefing", "catalogue", "applications", "calendar", "bricks", "watchtower", "schola", "settings", "detail"] as const;
 export type WorkspaceView = typeof WORKSPACE_VIEWS[number];
 export function isWorkspaceView(value: string): value is WorkspaceView {
   return WORKSPACE_VIEWS.some(view => view === value);
@@ -16,6 +17,15 @@ export function projectDashboard(data: Dashboard, view: WorkspaceView, routeId?:
     state: { tasks: {}, bricks: {} }, milestones: [], inbox: [], sourceNotes: [],
     watch: { lastRunAt: null, running: data.watch.running, sources: {}, events: [] },
   };
+  if (view === "today") {
+    const target = data.overlays.find(overlay => overlay.tracked && overlay.mainTarget);
+    const deadline = nearestConfirmedDeadline(data.calendarEvents, data.overlays);
+    projected.routes = data.routes.filter(route => route.id === target?.routeId || route.id === deadline?.routeId);
+    projected.overlays = target ? [target] : [];
+    projected.calendarEvents = deadline ? [deadline] : [];
+    if (target) projected.state.requirements = { [target.routeId]: data.state.requirements?.[target.routeId] || {} };
+    return projected;
+  }
   if (view === "tracker" || view === "bricks" || view === "detail") {
     const ids = new Set(view === "detail" ? routeId ? [routeId] : [] : data.overlays.filter(overlay => overlay.tracked).map(overlay => overlay.routeId));
     projected.routes = data.routes.filter(route => ids.has(route.id));

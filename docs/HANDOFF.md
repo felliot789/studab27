@@ -1,5 +1,13 @@
 # Handoff
 
+## Today screen — 2026-12-13
+
+Baseline: `2dd9fd8` on `main`. Today is in the phone and desktop navigation at `/today`. It shows one step from the explicit main target’s checklist, the nearest source-supported deadline among tracked scholarships, a tab-local 15-minute timer, and an inline status and note form. The form uses the existing requirement action. Schola remains available for on-demand research. Settings links to the existing briefing at `/today?view=tasks`.
+
+Validation: `npm run check` (124 Python tests with 11 optional skips, 24 Node tests, TypeScript, public data, and documentation links), staging production build, emitted-build privacy scan, and fictional production HTTP checks. Browser checks at 320, 390, 768, and 1280px covered the progress shortcut, timer reload and expiry, failed save and retry, note persistence, and the next step advancing on completion. The code-only graph was rebuilt.
+
+The release pins Next.js 16.4.6. The patched staging build completed and `npm audit --omit=dev` reported no vulnerabilities. The rollout keeps the previous source, build and dependencies available for rollback.
+
 ## Personal-use purpose — 2026-11-16
 
 Baseline: `9f02295`. README and PRODUCT headers now explicitly state that StudAb27 supports the owner's personal scholarship journey, with no marketing, sales, or monetization goals. The owner is the sole intended user. Development priorities follow personal usefulness, privacy, reliability, and manageable upkeep.

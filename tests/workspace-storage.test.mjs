@@ -41,7 +41,7 @@ function modules(scratch, { demo = false, deny = false } = {}) {
         spawn: (file, args, options) => spawn(file, args, { ...options, env: taskProcess.env }),
       };
       if (name.startsWith("@/")) return load("src/" + name.slice(2) + ".ts");
-      if (name.startsWith(".")) return load(path.join(path.dirname(relative), name + ".ts"));
+      if (name.startsWith(".")) return load(path.join(path.dirname(relative), name.endsWith(".ts") ? name : name + ".ts"));
       return nativeRequire(name);
     }
     vm.runInContext("(function(exports, require, module) {" + code + "\n})", context, { filename: path.join(repo, relative) })(module.exports, requireSource, module);

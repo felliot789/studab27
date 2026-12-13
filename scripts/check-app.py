@@ -138,6 +138,13 @@ def main():
                 assert request()["state"]["requirements"] == progress
             request(value={"action": "tracking", "id": guide_id, "command": "main"})
             assert plan(guide_id)["mainTarget"] and plan(guide_id)["pursuitLevel"] == "FOCUS"
+            today = request("/api/schola?view=today")
+            assert [o["routeId"] for o in today["overlays"]] == [guide_id]
+            assert today["state"]["requirements"] == {guide_id: progress[guide_id]}
+            assert len(today["calendarEvents"]) <= 1 and not today["briefing"]["cards"]
+            today_page = request("/today")
+            assert b"Nearest confirmed deadline" in today_page and b"Log progress" in today_page
+            assert b"Task briefing" in request("/today?view=tasks")
             request(value={"action": "tracking", "id": guided[1]["id"], "command": "main"})
             assert not plan(guide_id)["mainTarget"]
             request(value={"action": "overlay", "id": guided[1]["id"], "patch": {"pursuitLevel": None}})
@@ -292,7 +299,7 @@ def main():
             request(headers={"Host": "workspace.example:10000", "Cookie": lan_cookie}, expect=401)
             request(headers={**lan_headers, "Cookie": cookie}, expect=401)
             request(value={"action": "simulate", "sat": 1500, "cap": 6}, headers={**lan_headers, "Cookie": lan_cookie, "Origin": "http://attacker.invalid"}, expect=403)
-            print(f"Production HTTP: tracker, documents, {len(expected_routes)} public scholarship pages, scoped dashboard and calendar prerequisites, reviewed local additions, draft conflicts, checklist persistence, calendar reads, export/import recovery, signed sessions, exact origins and CSRF guards passed.")
+            print(f"Production HTTP: Today, tracker, documents, {len(expected_routes)} public scholarship pages, scoped dashboard and calendar prerequisites, reviewed local additions, draft conflicts, checklist persistence, calendar reads, export/import recovery, signed sessions, exact origins and CSRF guards passed.")
         finally:
             server.terminate()
             try: server.wait(timeout=8)
