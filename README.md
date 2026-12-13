@@ -142,7 +142,17 @@ python3 scripts/check-app.py
 python3 scripts/install-app-services.py --enable
 ```
 
-`studab27-web.service` serves production Next at `127.0.0.1:3270`; `studab27-schola.service` processes conversations and source reviews. Both restart on failure. The existing twelve-hour watchtower timer remains separate. No cloud host is needed. Services run while the host and user manager are available; the installer does not change lingering.
+`studab27-web.service` serves production Next at `127.0.0.1:3270`. `studab27-schola.service` processes conversations and source reviews. Both restart on failure. The watchtower and recovery timers run separately.
+
+For startup before any desktop login, enable lingering for the account that owns the services and check that the services and timers are enabled.
+
+```sh
+loginctl enable-linger "$(id -un)"
+loginctl show-user "$(id -un)" -p Linger
+systemctl --user is-enabled studab27-web.service studab27-schola.service studab27-watchtower.timer studab27-recovery.timer
+```
+
+Start local model and search dependencies at boot as well. On the homelab, VansRouter runs under `vansrouter.service` in the same user manager, and a Schola unit drop-in orders startup after the router’s HTTP readiness check. The local search container uses Docker’s `unless-stopped` restart policy. Manage the router with its systemd service so it has a single launcher.
 
 The generated password is in **`private/web-login.local.txt`**, mode 0600. It is never displayed by the setup script. The settings hold a scrypt hash and session signing secret; cookies are HttpOnly, SameSite Strict and Secure over HTTPS. Fifteen failed logins temporarily throttle password attempts. To rotate the password and invalidate all sessions, run `python3 scripts/reset-web-password.py`, then read the local password file. The shield menu signs out this browser.
 
@@ -150,7 +160,7 @@ An owner-configured LAN HTTP proxy can provide a separate login without changing
 
 On this installation, Docker container `studab27-lan` provides the proxy at `http://192.168.0.100:3270`, using `private/lan-nginx.local.conf` and Docker's `unless-stopped` restart policy. Check it with `docker ps --filter name=studab27-lan` or restart it with `docker restart studab27-lan`. If the host's LAN address changes, both the proxy listener and the configured LAN origin need updating. The existing `studab27-web.service` stays bound to loopback.
 
-For phone access, add the exact HTTPS origins to `access.origins` first. Prefer private Tailscale Serve; optional Funnel is publicly reachable and therefore also requires login. Use separate free ports and preserve existing services:
+For a public phone bookmark, use the Tailscale Funnel HTTPS address on port `10000`. Add the exact HTTPS origin to `access.origins` first and keep app login enabled. Private Tailscale Serve can use a separate port for tailnet access.
 
 ```sh
 tailscale serve status --json
@@ -158,7 +168,7 @@ tailscale serve --bg --https=9443 http://127.0.0.1:3270
 tailscale funnel --bg --https=10000 http://127.0.0.1:3270
 ```
 
-The URLs use your node's exact Tailscale DNS name with `:9443` (tailnet only) or `:10000` (public). Check unauthenticated and authenticated access before relying on them. Never use a default-port command or `reset` that might replace unrelated 443/8443 mappings. Disable only these routes with `tailscale serve --https=9443 off` or `tailscale funnel --https=10000 off`. To stop the app, use `systemctl --user disable --now studab27-web.service studab27-schola.service`.
+With `tailscaled` enabled at boot and Funnel configured with `--bg`, the public address resumes after a reboot while the node’s authorization is valid. Renew a node with key expiry enabled before its expiry date. Check both anonymous denial and signed-in access through the public hostname. To remove an entry point, target just its port with `tailscale serve --https=9443 off` or `tailscale funnel --https=10000 off`. To stop the app, use `systemctl --user disable --now studab27-web.service studab27-schola.service`.
 
 The phone layout uses bottom navigation, cards by default, larger form controls, safe-area spacing, full-height drawers, and a reachable focus bar. Browser viewport checks do not replace testing an actual phone and its on-screen keyboard.
 

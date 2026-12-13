@@ -1,5 +1,13 @@
 # Handoff
 
+## Headless homelab startup — 2026-12-13
+
+The production application remains on release `bdac237`. The homelab already had lingering enabled, with the web service, Schola worker, Watchtower timer, and recovery timer enabled in the user manager. VansRouter moved from desktop autostart to an enabled user systemd service. Schola is ordered after the router’s HTTP readiness check. Tailscale and Docker start at boot, and the local search container uses Docker’s `unless-stopped` restart policy.
+
+The existing background Funnel on port `10000` is the public address and requires app login. Tailscale key expiry follows the owner’s renewal policy. Host-only configuration and rollback copies are stored locally.
+
+Verified a router start without desktop variables and a synthetic completion through Schola’s configured model. Local search returned HTTP 200. Through public DNS and TLS, anonymous API access returned HTTP 401 and signed-in Today returned HTTP 200. The Schola worker stayed online during the router handoff. The verification used a service start on the running host. A cold reboot remains to be tested.
+
 ## Today screen — 2026-12-13
 
 Implemented from `2dd9fd8` on `main`. Today is in the phone and desktop navigation at `/today`. It shows one step from the explicit main target’s checklist, the nearest source-supported deadline among tracked scholarships, a tab-local 15-minute timer, and an inline status and note form. The form uses the existing requirement action. Schola remains available for on-demand research. Settings links to the existing briefing at `/today?view=tasks`.
