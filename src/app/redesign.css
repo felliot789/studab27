@@ -2,8 +2,8 @@
 :root { --bg: oklch(.205 .003 65); --sidebar: oklch(.185 .003 65); --surface: oklch(.24 .004 65); --faint: oklch(.72 .006 290); }
 [hidden] { display: none !important; }
 .app-shell { grid-template-columns: 220px minmax(0, 1fr); }
-.sidebar { padding: 34px 16px 20px; }
-.sidebar .brand { margin-bottom: 32px; }
+.sidebar { padding: 26px 16px 20px; overflow-y: auto; }
+.sidebar .brand { margin-bottom: 24px; }
 .nav-link { min-height: 47px; font-size: 13px; padding-inline: 13px; }
 .sidebar nav { gap: 5px; }
 .sidebar-bottom { padding-top: 48px; }
@@ -21,7 +21,7 @@
 .ask-schola:hover { color: var(--accent); }
 .ask-schola { white-space: nowrap; }
 .mobile-brand, .mobile-more { display: none; }
-.mobile-brand .brand-logo { width: 144px; }
+.mobile-brand .brand-logo { width: 136px; }
 .main-content { max-width: 1250px; padding: 44px 52px 60px; }
 .view-briefing { max-width: 1200px; padding-top: 32px; }
 .view-detail { max-width: 1170px; }
@@ -340,11 +340,12 @@
 @media (max-width: 900px) {
   .app-shell { display: block; }
   .sidebar { display: none; }
-  .topbar { padding: 0 28px; height: 65px; }
+  .topbar { padding: env(safe-area-inset-top) 28px 0; height: calc(65px + env(safe-area-inset-top)); }
   .topbar-location { display: none; }
-  .mobile-brand { display: inline-flex; align-items: center; flex: 0 1 144px; min-width: 0; min-height: 44px; }
+  .mobile-brand { display: inline-flex; align-items: center; flex: 0 1 136px; min-width: 0; min-height: 44px; }
   .topbar > div { flex-shrink: 0; }
-  .mobile-more { display: inline-flex; }
+  .mobile-more { display: inline-flex; min-width: 44px; min-height: 44px; }
+  .ask-schola { min-height: 44px; }
   .main-content { padding: 32px 28px 105px; }
   .view-briefing { padding-top: 24px; }
   .mobile-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 5px max(7px, env(safe-area-inset-bottom)); position: fixed; z-index: var(--z-sticky); left: 0; right: 0; bottom: 0; background: var(--sidebar); border-top: 1px solid var(--line); }
@@ -362,7 +363,7 @@
   .ask-schola { min-width: 44px; min-height: 44px; justify-content: center; }
 }
 @media (max-width: 650px) {
-  .topbar { padding: 0 17px; }
+  .topbar { padding-inline: 17px; }
   .topbar > div { gap: 8px; }
   .ask-schola { font-size: 11px; padding-left: 0; }
   .main-content { padding: 29px 20px 105px; }

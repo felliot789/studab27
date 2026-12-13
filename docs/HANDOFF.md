@@ -1,5 +1,11 @@
 # Handoff
 
+## StudAb27 branding — 2026-12-14
+
+Baseline: `2a4aed6`, with application code deployed from `bdac237`. The new wordmark is shared by the desktop sidebar, mobile header, sign-in, and standalone loading and recovery views. A square crop of the graduation cap supplies the browser and home-screen icon. The mobile header accommodates the taller artwork, controls, and safe-area inset. Sign-in uses less space between the logo and form.
+
+Validation passed in an isolated checkout. Checks included `npm run check`, the production build and its privacy scan, and the fictional HTTP suite. Browser checks at 320, 389, 390, 768, 900, 901, and 1280px covered the wordmark’s proportions, header controls, and horizontal fit. Sign-in, the missing-page view, and both icon declarations were checked at the phone and desktop sizes.
+
 ## Headless homelab startup — 2026-12-13
 
 The production application remains on release `bdac237`. The homelab already had lingering enabled, with the web service, Schola worker, Watchtower timer, and recovery timer enabled in the user manager. VansRouter moved from desktop autostart to an enabled user systemd service. Schola is ordered after the router’s HTTP readiness check. Tailscale and Docker start at boot, and the local search container uses Docker’s `unless-stopped` restart policy.
@@ -122,7 +128,7 @@ The tested web build was switched after zero active jobs. Live authenticated `/`
 
 ## Header branding update — 2026-11-08
 
-Implementation baseline: `568bbfd`. Deployed production build: `Yz_yz_ltzda6Uy1rg1_lp`. The supplied logo is embedded unchanged in a local SVG viewport that trims its empty margins. The sidebar and sign-in screen use the full logo; mobile headers show it from 390px, with compact text below that width. Narrow headers retain labeled, touch-sized Schola/tools controls. See [Workspace](../src/components/workspace.tsx), [Login](../src/app/login/page.tsx), [logo asset](../src/assets/studab27-logo.svg), and [responsive styles](../src/app/redesign.css).
+Implementation baseline: `568bbfd`. Deployed production build: `Yz_yz_ltzda6Uy1rg1_lp`. The supplied logo is embedded unchanged in a local SVG viewport that trims its empty margins. The sidebar and sign-in screen use the full logo; mobile headers show it from 390px, with compact text below that width. Narrow headers retain labeled, touch-sized Schola/tools controls. See [Workspace](../src/components/workspace.tsx), [Login](../src/app/login/page.tsx), the previous SVG asset, and [responsive styles](../src/app/redesign.css).
 
 Validation: a separate checkout passed `npm ci`, `npm run check` (86 Python tests, six optional-runtime skips; 17 Node tests), production build, emitted-build privacy review and the fictional HTTP checks. Browser previews checked 320, 375, 390, 430, 768, 1024 and the default 1280px desktop layout; header bounds did not overlap or overflow. Sign-in was reviewed at 320px and desktop, and mobile tools opened and closed with focus restored. These are browser viewport checks, not a physical-phone test. The code-only local graph was rebuilt without model calls.
 
